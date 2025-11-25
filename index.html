@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Toko Diamond FF</title>
+    <style>
+        body {
+            background: #0f0f0f;
+            font-family: Arial, sans-serif;
+            padding: 20px;
+            color: white;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .kelly {
+            width: 100%;
+            max-width: 400px;
+            display: block;
+            margin: auto;
+        }
+
+        .container {
+            max-width: 500px;
+            margin: 25px auto;
+            padding: 20px;
+            background: rgba(255,255,255,0.07);
+            border-radius: 12px;
+            box-shadow: 0 0 12px rgba(255,255,255,0.1);
+            backdrop-filter: blur(6px);
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            border-radius: 6px;
+            border: none;
+            margin-bottom: 10px;
+        }
+
+        .pack {
+            background: rgba(255,255,255,0.1);
+            padding: 15px;
+            border-radius: 10px;
+            margin: 15px 0;
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+
+        button {
+            background: #ffcc00;
+            border: none;
+            padding: 10px 16px;
+            color: black;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        #checkoutBox {
+            display: none;
+            background: rgba(255,255,255,0.15);
+            padding: 15px;
+            border-radius: 10px;
+            margin-top: 20px;
+        }
+
+        .waBtn {
+            background: #25D366;
+            color: white;
+            width: 100%;
+            padding: 12px;
+            margin-top: 15px;
+            border-radius: 8px;
+            border: none;
+            font-size: 16px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+<div class="header">
+    <h2>Toko Diamond Free Fire By Hanzgamestore</h2>
+    <p>Top Up Murah & Cepat (Pembayaran via Dana)</p>
+
+    <img class="kelly" src="https://media.hitekno.com/thumbs/2023/03/09/47324-karakter-free-fire-kelly/730x480-img-47324-karakter-free-fire-kelly.jpg" alt="Kelly Menembak">
+</div>
+
+<div class="container">
+    <label>ID Player Free Fire:</label>
+    <input id="playerId" placeholder="Masukkan ID Anda">
+
+    <div class="pack">
+        <strong>💎 100 Diamond</strong><br>
+        Harga: Rp 17.000<br><br>
+        <button onclick="buy('100 Diamond', '17000')">Beli</button>
+    </div>
+
+    <div class="pack">
+        <strong>💎 250 Diamond</strong><br>
+        Harga: Rp 42.000<br><br>
+        <button onclick="buy('250 Diamond', '42000')">Beli</button>
+    </div>
+
+    <div class="pack">
+        <strong>💎 500 Diamond</strong><br>
+        Harga: Rp 81.000<br><br>
+        <button onclick="buy('500 Diamond', '81000')">Beli</button>
+    </div>
+
+    <div id="checkoutBox">
+        <h3>Instruksi Pembayaran</h3>
+        <p id="checkoutText"></p>
+
+        <button class="waBtn" onclick="sendWA()">📤 Kirim Bukti Transfer ke Admin</button>
+    </div>
+</div>
+
+<script>
+let selectedPaket = "";
+let selectedHarga = "";
+
+function buy(paket, harga) {
+    const id = document.getElementById("playerId").value.trim();
+
+    if(id === "") {
+        alert("Masukkan ID Free Fire terlebih dahulu!");
+        return;
+    }
+
+    selectedPaket = paket;
+    selectedHarga = harga;
+
+    const dana = "085824437424"; // Ganti dengan nomor Dana kamu
+
+    const checkoutBox = document.getElementById("checkoutBox");
+    const text = document.getElementById("checkoutText");
+
+    text.innerHTML =
+        "Paket: <strong>" + paket + "</strong><br>" +
+        "Harga: Rp " + harga + "<br><br>" +
+        "Transfer ke DANA:<br>" +
+        "<strong>" + dana + "</strong><br><br>" +
+        "Setelah transfer, tekan tombol di bawah untuk kirim bukti via WhatsApp.<br><br>" +
+        "ID Anda: <strong>" + id + "</strong>";
+
+    checkoutBox.style.display = "block";
+}
+
+function sendWA() {
+    const id = document.getElementById("playerId").value.trim();
+
+    if(id === "") {
+        alert("ID tidak boleh kosong!");
+        return;
+    }
+
+    const adminWA = "6285824437424"; // nomor admin FIX
+
+    const pesan =
+        "Halo admin, saya ingin mengirim bukti transfer.%0A" +
+        "Detail Pemesanan:%0A" +
+        "Paket: " + selectedPaket + "%0A" +
+        "Harga: Rp " + selectedHarga + "%0A" +
+        "ID FF: " + id + "%0A%0A" +
+        "Berikut bukti transfer saya:";
+
+    const url = "https://wa.me/" + adminWA + "?text=" + pesan;
+
+    window.open(url, "_blank");
+}
+</script>
+
+</body>
+</html>
